@@ -1,0 +1,103 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Daromadlar viktorinasi</title></head><body>
+<title>Daromadlar viktorinasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#F3F6FC;--card:#FFFFFF;--fg:#14233A;--muted:#51617A;--line:#D6DDE7;--acc:#2F6BFF;--acc-fg:#FFFFFF;--ok:#0C7F6B;--ok-bg:#DDF3EC;--bad:#B3261E;--bad-bg:#FBE4E2;--amber:#F5A623;--amber-fg:#14233A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1D33;--card:#17294A;--fg:#E8EEF7;--muted:#A9B7CC;--line:#2A4166;--acc:#6F9BFF;--acc-fg:#0F1D33;--ok:#4FD1B0;--ok-bg:#0F3B36;--bad:#FF9A92;--bad-bg:#4A1E22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1D33;--card:#17294A;--fg:#E8EEF7;--muted:#A9B7CC;--line:#2A4166;--acc:#6F9BFF;--acc-fg:#0F1D33;--ok:#4FD1B0;--ok-bg:#0F3B36;--bad:#FF9A92;--bad-bg:#4A1E22;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.lvl{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--amber);color:var(--amber-fg)}
+.q{font-size:clamp(19px,4vw,23px);line-height:1.35;font-weight:650;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.hint,.expl{border-radius:12px;padding:12px 14px;font-size:16px}
+.hint{background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+.expl{background:var(--bg);border-left:4px solid var(--acc)}
+.expl strong{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:650;border-radius:12px;padding:11px 20px;border:2px solid var(--acc);background:var(--acc);color:var(--acc-fg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.score{font-size:clamp(44px,12vw,72px);font-weight:750;line-height:1;color:var(--acc)}
+.res{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.res li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.tag-ok{color:var(--ok);font-weight:700}.tag-bad{color:var(--bad);font-weight:700}
+#theme{font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 12px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+<div class="wrap">
+  <div class="top"><span class="eyebrow">Mahsulot va daromadlar taqsimoti</span><button id="theme" type="button">Mavzu</button></div>
+  <h1>Bilimingizni sinab ko‘ring</h1>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="stage"></div><noscript>Viktorinani ishlatish uchun sahifani Chrome yoki Safari brauzerida oching va JavaScript yoqilganini tekshiring.</noscript>
+</div>
+<script>
+var Q=[
+{lv:"Oson",q:"YaIM nimani ifodalaydi?",o:["Mamlakat hududida bir yilda yaratilgan oxirgi tovar va xizmatlarning bozor qiymati","Davlat byudjetining barcha daromadlari","Mamlakatdagi barcha sotuvlar narxlarining yig‘indisi","Aholining jami jamg‘armalari"],c:0,h:"Faqat «oxirgi» mahsulot hisoblanadi.",e:"YaIM faqat oxirgi tovar va xizmatlar qiymatini hisoblaydi, shunda oraliq mahsulot ikki marta qo‘shilmaydi. Sotuvlar narxlarining yig‘indisi takroriy hisobni keltirib chiqaradi."},
+{lv:"Oson",q:"Fermer yerini ijaraga berib, ijara haqi oladi. Bu qanday daromad turi?",o:["Ish haqi","Renta","Foiz","Foyda"],c:1,h:"Har bir omilning o‘z daromadi bor: mehnat, yer, kapital, tadbirkorlik.",e:"Yer egasi yer omilini taqdim etgani uchun renta oladi. Mehnat uchun ish haqi, kapital uchun foiz, tadbirkorlik uchun foyda to‘lanadi."},
+{lv:"O‘rtacha",q:"Fermer bug‘doyni 2 000 so‘mga sotdi. Tegirmon uni un qilib 3 000 so‘mga sotdi. Tegirmon qo‘shgan qiymat qancha?",o:["3 000 so‘m","2 000 so‘m","1 000 so‘m","5 000 so‘m"],c:2,h:"Sotuv narxidan xomashyo narxini ayiring.",e:"Qo‘shilgan qiymat = sotuv narxi − sotib olingan xomashyo narxi = 3 000 − 2 000 = 1 000 so‘m."},
+{lv:"O‘rtacha",q:"Iste’mol 600, investitsiya 200, davlat xarajatlari 150, eksport 300, import 250 (mlrd so‘m). YaIM qancha?",o:["950","1 000","1 200","1 250"],c:1,h:"Sof eksport = eksport − import.",e:"YaIM = C + I + G + (eksport − import) = 600 + 200 + 150 + (300 − 250) = 1 000 mlrd so‘m. Import xorijda yaratilgan qiymat, shuning uchun ayiriladi."},
+{lv:"Qiyin",q:"Aholi 5 ta teng guruhga bo‘lingan. Daromadning yig‘ma ulushi: 6%, 17%, 33%, 56%, 100%. Jini koeffitsienti taxminan qancha?",o:["0,18","0,35","0,44","0,65"],c:1,h:"Jini = 1 − 2 × (Lorenz egri chizig‘i ostidagi yuza).",e:"Egri chiziq ostidagi yuza: 0,2 × [(0+6)/2 + (6+17)/2 + (17+33)/2 + (33+56)/2 + (56+100)/2] / 100 = 0,324. Jini = 1 − 2 × 0,324 ≈ 0,35. 0,65 esa 1 − 0,35, ya’ni tuzoq javob."}
+];
+var i=0,score=0,log=[],stage=document.getElementById("stage"),bar=document.getElementById("bar");
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function show(){
+  stage.textContent="";bar.style.width=(i/Q.length*100)+"%";
+  if(i>=Q.length)return done();
+  var d=Q[i],card=el("div","card");
+  card.appendChild(el("span","lvl",(i+1)+"/"+Q.length+" · "+d.lv));
+  card.appendChild(el("p","q",d.q));
+  var opts=el("div","opts"),fb=el("div"),btns=[],answered=false;
+  d.o.forEach(function(t,k){
+    var b=el("button","opt");b.type="button";
+    b.appendChild(el("b",null,"ABCD"[k]));b.appendChild(el("span",null,t));
+    b.onclick=function(){
+      if(answered)return;answered=true;
+      var good=k===d.c;if(good)score++;log.push(good);
+      btns.forEach(function(x,j){x.disabled=true;if(j===d.c)x.classList.add("ok");});
+      if(!good)b.classList.add("bad");
+      var ex=el("div","expl");ex.appendChild(el("strong",null,good?"To‘g‘ri!":"Noto‘g‘ri. To‘g‘ri javob: "+"ABCD"[d.c]));
+      ex.appendChild(document.createTextNode(d.e));fb.appendChild(ex);
+      hb.hidden=true;nx.hidden=false;
+    };
+    btns.push(b);opts.appendChild(b);
+  });
+  card.appendChild(opts);card.appendChild(fb);
+  var row=el("div","row"),hb=el("button","btn ghost","Maslahat");hb.type="button";
+  hb.onclick=function(){if(!fb.querySelector(".hint")){fb.appendChild(el("div","hint","Maslahat: "+d.h));}};
+  var nx=el("button","btn",i===Q.length-1?"Natijani ko‘rish":"Keyingi savol");nx.type="button";nx.hidden=true;
+  nx.onclick=function(){i++;show();window.scrollTo(0,0)};
+  row.appendChild(hb);row.appendChild(nx);card.appendChild(row);stage.appendChild(card);
+}
+function done(){
+  var c=el("div","card");
+  c.appendChild(el("span","eyebrow","Natija"));
+  c.appendChild(el("div","score",score+" / "+Q.length));
+  var msg=score===5?"Ajoyib! Barcha savollarga to‘g‘ri javob berdingiz.":score>=3?"Yaxshi natija! Xatolarni tushuntirishlar bilan ko‘rib chiqing.":"Mavzuni qayta ko‘rib chiqib, yana urinib ko‘ring.";
+  c.appendChild(el("p","q",msg));
+  var ul=el("ul","res");
+  Q.forEach(function(d,k){var li=el("li");li.appendChild(el("span",null,(k+1)+"-savol · "+d.lv));li.appendChild(el("span",log[k]?"tag-ok":"tag-bad",log[k]?"To‘g‘ri":"Xato"));ul.appendChild(li)});
+  c.appendChild(ul);
+  var b=el("button","btn","Qaytadan boshlash");b.type="button";b.onclick=function(){i=0;score=0;log=[];show()};
+  c.appendChild(b);stage.appendChild(c);
+}
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+show();
+</script>
+
+</body></html>
